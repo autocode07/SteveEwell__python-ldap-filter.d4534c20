@@ -433,15 +433,6 @@ class ParserActions:
                 'attribute': oid
             }
 
-    def return_attr_type(self, input, start, end, elements=None):
-        name = self.elements_to_string(elements)
-
-        if name:
-            return {
-                'type': 'attribute',
-                'attribute': name
-            }
-
     @staticmethod
     def return_simple_filter(input, start, end, elements=None):
         attr = elements[0]['attribute']
@@ -455,13 +446,6 @@ class ParserActions:
         attr = elements[0]['attribute']
 
         return Filter.attribute(attr).present()
-
-    @staticmethod
-    def return_wildcard(input, start, end, elements=None):
-        attr = elements[0]['attribute']
-        value = getattr(elements[2], 'text')
-
-        return Filter(attr, '=', value)
 
     @staticmethod
     def return_filter(input, start, end, filt=None, elements=None):
@@ -480,12 +464,6 @@ class ParserActions:
         for f in filters:
             if f.elements:
                 return Filter.OR(f.elements)
-
-    @staticmethod
-    def return_not_filter(input, start, end, filt=None, elements=None):
-        for f in filt:
-            if isinstance(f, (Filter, GroupAnd, GroupOr, GroupNot)):
-                return Filter.NOT(f)
 
 
 class InvalidIndentChar(Exception):
