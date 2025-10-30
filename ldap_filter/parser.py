@@ -50,10 +50,10 @@ class TreeNode4(TreeNode):
 
 
 class TreeNode5(TreeNode):
+
     def __init__(self, text, offset, elements):
         super(TreeNode5, self).__init__(text, offset, elements)
         self.filt = elements[2]
-        self.filter = elements[2]
 
 
 class TreeNode6(TreeNode):
