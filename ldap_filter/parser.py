@@ -1458,7 +1458,6 @@ class Grammar(object):
             self._offset = cached[1]
             return cached[0]
         index1 = self._offset
-        chunk0 = None
         if self._offset < self._input_size:
             chunk0 = self._input[self._offset:self._offset + 2]
         if chunk0 == '\r\n':
@@ -1472,12 +1471,10 @@ class Grammar(object):
             if self._offset == self._failure:
                 self._expected.append('"\\r\\n"')
         if address0 is FAILURE:
-            self._offset = index1
             chunk1 = None
             if self._offset < self._input_size:
                 chunk1 = self._input[self._offset:self._offset + 1]
             if chunk1 == '\n':
-                address0 = TreeNode(self._input[self._offset:self._offset + 1], self._offset)
                 self._offset = self._offset + 1
             else:
                 address0 = FAILURE
