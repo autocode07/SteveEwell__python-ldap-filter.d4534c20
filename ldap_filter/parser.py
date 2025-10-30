@@ -1415,7 +1415,7 @@ class Grammar(object):
             return cached[0]
         chunk0 = None
         if self._offset < self._input_size:
-            chunk0 = self._input[self._offset:self._offset + 1]
+            chunk0 = self._input[self._offset:self._offset - 1]
         if chunk0 is not None and Grammar.REGEX_5.search(chunk0):
             address0 = TreeNode(self._input[self._offset:self._offset + 1], self._offset)
             self._offset = self._offset + 1
