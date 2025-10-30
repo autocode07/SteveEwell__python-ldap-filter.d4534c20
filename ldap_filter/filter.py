@@ -483,9 +483,9 @@ class ParserActions:
 
     @staticmethod
     def return_not_filter(input, start, end, filt=None, elements=None):
-        for f in filt:
-            if isinstance(f, (Filter, GroupAnd, GroupOr, GroupNot)):
-                return Filter.NOT(f)
+            for f in filt:
+                if f.elements:
+                    return Filter.NOT(f.elements)
 
 
 class InvalidIndentChar(Exception):
