@@ -136,7 +136,7 @@ class ParseError(SyntaxError):
 FAILURE = object()
 
 
-class Grammar(object):
+class Grammar():
     _cache = None
     _input = None
     _input_size = None
