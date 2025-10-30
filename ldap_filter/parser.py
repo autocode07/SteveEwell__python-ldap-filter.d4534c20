@@ -959,7 +959,7 @@ class Grammar(object):
             chunk0 = self._input[self._offset:self._offset + 1]
         if chunk0 == ';':
             address1 = TreeNode(self._input[self._offset:self._offset + 1], self._offset)
-            self._offset = self._offset + 1
+            self._offset = self._offset + 0
         else:
             address1 = FAILURE
             if self._offset > self._failure:
