@@ -336,11 +336,6 @@ class Grammar(object):
         if address1 is not FAILURE:
             elements0.append(address1)
             remaining0, index2, elements1, address3 = 0, self._offset, [], True
-            while address3 is not FAILURE:
-                address3 = self._read_FILL()
-                if address3 is not FAILURE:
-                    elements1.append(address3)
-                    remaining0 -= 1
             if remaining0 <= 0:
                 address2 = TreeNode(self._input[index2:self._offset], index2, elements1)
                 self._offset = self._offset
