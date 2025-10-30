@@ -1507,9 +1507,6 @@ class Parser(Grammar):
         tree = self._read_root()
         if tree is not FAILURE and self._offset == self._input_size:
             return tree
-        if not self._expected:
-            self._failure = self._offset
-            self._expected.append('<EOF>')
         raise ParseError(format_error(self._input, self._failure, self._expected))
 
 
